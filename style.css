@@ -1,0 +1,904 @@
+/* ============================================================
+   FOR JANNAH — a love story, told one screen at a time
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap');
+
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --cream:        #FDF8F5;
+  --warm-white:   #FFFCFA;
+  --dusty-rose:   #E9D7D1;
+  --soft-brown:   #A68A7C;
+  --charcoal:     #2D2D2D;
+  --gold:         #C9A66B;
+  --gold-soft:    rgba(201,166,107,.35);
+
+  --muted:        #8a8078;
+  --line:         rgba(45,45,45,.08);
+
+  --radius-lg:    32px;
+  --radius-md:    20px;
+  --radius-sm:    10px;
+
+  --shadow-soft:  0 20px 60px rgba(45,32,24,.08);
+  --shadow-deep:  0 40px 90px rgba(45,32,24,.14);
+
+  --ease:         cubic-bezier(.16,.84,.44,1);
+  --ease-soft:    cubic-bezier(.22,.61,.36,1);
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*, *::before, *::after{ margin:0; padding:0; box-sizing:border-box; }
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--cream);
+  color:var(--charcoal);
+  font-family:'Inter', sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+img, video{ max-width:100%; display:block; }
+button{ font-family:inherit; border:none; background:none; cursor:pointer; }
+a{ color:inherit; text-decoration:none; }
+
+/* fine grain texture over everything, very subtle */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:998;
+  opacity:.4;
+  background-image:radial-gradient(rgba(45,45,45,.03) 1px, transparent 1px);
+  background-size:5px 5px;
+}
+
+/* ============================================================
+   SNAP CONTAINER — every section is one phone screen
+   ============================================================ */
+#story{
+  height:100vh;
+  height:calc(var(--vh, 1vh) * 100);
+  overflow-y:auto;
+  scroll-snap-type:y mandatory;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+}
+
+.screen{
+  position:relative;
+  min-height:100vh;
+  min-height:calc(var(--vh, 1vh) * 100);
+  width:100%;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:64px 7%;
+  overflow:hidden;
+}
+
+.screen-inner{
+  width:100%;
+  max-width:440px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+
+/* ============================================================
+   TYPE SCALE
+   ============================================================ */
+h1, h2, h3{
+  font-family:'Cormorant Garamond', serif;
+  font-weight:600;
+  letter-spacing:-.01em;
+  line-height:1.05;
+}
+
+h1{ font-size:clamp(2.8rem, 11vw, 4.4rem); }
+h2{ font-size:clamp(2rem, 8vw, 3rem); }
+h3{ font-size:clamp(1.4rem, 6vw, 1.9rem); }
+
+p{
+  font-size:1rem;
+  line-height:1.75;
+  color:var(--muted);
+  font-weight:300;
+}
+
+.eyebrow{
+  font-size:.7rem;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--soft-brown);
+  font-weight:500;
+}
+
+.handwritten{
+  font-family:'Caveat', cursive;
+  font-weight:600;
+  color:var(--soft-brown);
+  line-height:1.4;
+}
+
+.serif-italic{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-weight:500;
+}
+
+/* ============================================================
+   SCREEN 1 — LOADING
+   ============================================================ */
+#loading{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:var(--charcoal);
+  color:var(--warm-white);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:opacity 1.2s var(--ease), visibility 1.2s;
+}
+#loading.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.loading-text{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:1rem;
+  letter-spacing:.05em;
+  opacity:.85;
+  position:relative;
+}
+.loading-text::after{
+  content:"";
+  display:inline-block;
+  width:1px; height:1px;
+}
+.loading-dots span{
+  opacity:0;
+  animation:dotFade 1.4s infinite;
+}
+.loading-dots span:nth-child(2){ animation-delay:.2s; }
+.loading-dots span:nth-child(3){ animation-delay:.4s; }
+@keyframes dotFade{
+  0%, 100%{ opacity:0; }
+  50%{ opacity:1; }
+}
+
+/* ============================================================
+   SCREEN 2 — TITLE / HERO
+   ============================================================ */
+#hero{
+  padding:0;
+}
+.hero-photo-wrap{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+}
+.hero-photo-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  animation:slowZoom 16s var(--ease-soft) infinite alternate;
+  filter:saturate(.92) contrast(1.02);
+}
+@keyframes slowZoom{
+  from{ transform:scale(1); }
+  to{ transform:scale(1.1); }
+}
+.hero-photo-wrap::after{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(45,45,45,.15) 0%, rgba(45,45,45,.05) 40%, rgba(45,45,45,.55) 100%);
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  color:var(--warm-white);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  margin-top:auto;
+  margin-bottom:60px;
+}
+.hero-content .eyebrow{ color:var(--dusty-rose); }
+.hero-content h1{ color:var(--warm-white); }
+.hero-content .made-with{
+  font-family:'Caveat', cursive;
+  font-size:1.3rem;
+  color:var(--dusty-rose);
+  margin-top:6px;
+}
+
+/* ============================================================
+   SCREEN 3/4 — BABY PHOTO / GROWN PHOTO MORPH
+   ============================================================ */
+.morph-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/5;
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  box-shadow:var(--shadow-deep);
+}
+.morph-frame img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+}
+.morph-frame .grown{
+  opacity:0;
+  transition:opacity 2.4s var(--ease-soft);
+}
+.morph-frame.reveal .grown{ opacity:1; }
+.morph-frame .baby{
+  transition:opacity 2.4s var(--ease-soft);
+}
+.morph-frame.reveal .baby{ opacity:0; }
+
+.caption-block{ margin-top:28px; }
+.caption-block .handwritten{ font-size:1.4rem; }
+
+/* ============================================================
+   SCREEN 5 — ENVELOPE / LETTER
+   ============================================================ */
+.envelope{
+  width:280px;
+  height:190px;
+  position:relative;
+  cursor:pointer;
+}
+.envelope-body{
+  position:absolute; inset:0;
+  background:var(--warm-white);
+  border-radius:6px;
+  box-shadow:var(--shadow-soft);
+  border:1px solid var(--line);
+}
+.envelope-flap{
+  position:absolute;
+  top:0; left:0; right:0;
+  height:0;
+  border-left:140px solid transparent;
+  border-right:140px solid transparent;
+  border-top:95px solid var(--dusty-rose);
+  transform-origin:top center;
+  transition:transform .9s var(--ease-soft);
+  z-index:3;
+}
+.envelope.open .envelope-flap{ transform:rotateX(180deg); }
+.envelope-seal{
+  position:absolute;
+  top:70px; left:50%;
+  transform:translateX(-50%);
+  width:34px; height:34px;
+  border-radius:50%;
+  background:var(--gold);
+  z-index:4;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--warm-white);
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.1rem;
+  box-shadow:0 6px 16px rgba(201,166,107,.5);
+  transition:opacity .4s;
+}
+.envelope.open .envelope-seal{ opacity:0; }
+.envelope-hint{
+  margin-top:22px;
+  font-size:.75rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--soft-brown);
+}
+
+.letter-panel{
+  display:none;
+  width:100%;
+  min-height:280px;
+  background:var(--warm-white);
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow-soft);
+  padding:44px 30px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  cursor:pointer;
+}
+.letter-panel.active{ display:flex; }
+.letter-panel p{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:1.5rem;
+  color:var(--charcoal);
+  line-height:1.5;
+  opacity:0;
+  transition:opacity .8s var(--ease-soft);
+}
+.letter-panel p.show{ opacity:1; }
+.letter-progress{
+  margin-top:26px;
+  font-size:.7rem;
+  letter-spacing:.15em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+/* ============================================================
+   SCREEN 6 — FEATURED VIDEO
+   ============================================================ */
+.video-frame{
+  width:100%;
+  aspect-ratio:9/16;
+  max-height:70vh;
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  box-shadow:var(--shadow-deep);
+  position:relative;
+  background:var(--charcoal);
+}
+.video-frame video{
+  width:100%; height:100%; object-fit:cover;
+}
+.video-caption{
+  position:absolute;
+  bottom:20px; left:20px; right:20px;
+  color:var(--warm-white);
+  font-family:'Caveat', cursive;
+  font-size:1.3rem;
+  text-shadow:0 2px 10px rgba(0,0,0,.4);
+}
+
+/* ============================================================
+   SCREEN 7 — QUOTE
+   ============================================================ */
+.quote-photo{
+  width:100%;
+  border-radius:var(--radius-lg);
+  aspect-ratio:1/1;
+  object-fit:cover;
+  box-shadow:var(--shadow-soft);
+  margin-bottom:32px;
+}
+.quote-text{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:clamp(1.5rem, 6vw, 2rem);
+  line-height:1.4;
+}
+
+/* ============================================================
+   SCREEN 8 — STORY SWIPE (horizontal, IG-story style)
+   ============================================================ */
+.story-swipe{
+  width:100%;
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding:6px 0 18px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.story-swipe::-webkit-scrollbar{ display:none; }
+.story-card{
+  flex:0 0 78%;
+  scroll-snap-align:center;
+  aspect-ratio:9/16;
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  position:relative;
+  box-shadow:var(--shadow-soft);
+}
+.story-card img, .story-card video{
+  width:100%; height:100%; object-fit:cover;
+}
+.story-card .story-cap{
+  position:absolute; bottom:14px; left:14px; right:14px;
+  color:var(--warm-white);
+  font-family:'Caveat', cursive;
+  font-size:1.15rem;
+  text-shadow:0 2px 8px rgba(0,0,0,.4);
+}
+.story-dots{
+  display:flex; gap:6px; margin-top:6px;
+}
+.story-dots span{
+  width:6px; height:6px; border-radius:50%;
+  background:var(--line);
+  transition:background .3s;
+}
+.story-dots span.active{ background:var(--gold); }
+
+/* ============================================================
+   SCREEN 9 — YES / NO GAME
+   ============================================================ */
+.game-box{
+  position:relative;
+  width:100%;
+  height:260px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+}
+.game-btn{
+  padding:16px 36px;
+  border-radius:999px;
+  font-size:.95rem;
+  letter-spacing:.02em;
+  transition:transform .25s var(--ease-soft), box-shadow .25s;
+}
+.game-btn.yes{
+  background:var(--charcoal);
+  color:var(--warm-white);
+}
+.game-btn.yes:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-soft);
+}
+.game-btn.no{
+  position:absolute;
+  background:var(--warm-white);
+  border:1px solid var(--line);
+  color:var(--charcoal);
+  transition:transform .35s var(--ease-soft);
+}
+.game-caption{
+  margin-top:20px;
+  font-size:.8rem;
+  color:var(--muted);
+  min-height:20px;
+}
+
+/* ============================================================
+   SCREEN 10 — NOW PLAYING (spotify-style)
+   ============================================================ */
+.player-card{
+  width:100%;
+  background:var(--warm-white);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-soft);
+  padding:34px 28px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.player-art{
+  width:180px; height:180px;
+  border-radius:50%;
+  overflow:hidden;
+  box-shadow:0 10px 40px rgba(45,45,45,.18);
+  border:6px solid var(--warm-white);
+  outline:1px solid var(--line);
+  animation:spin 14s linear infinite;
+  animation-play-state:paused;
+}
+.player-art.playing{ animation-play-state:running; }
+.player-art img{ width:100%; height:100%; object-fit:cover; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.player-meta{ margin-top:22px; text-align:center; }
+.player-meta .eyebrow{ margin-bottom:4px; }
+.player-track{ font-family:'Cormorant Garamond', serif; font-size:1.4rem; font-weight:600; }
+.player-artist{ font-size:.85rem; color:var(--muted); margin-top:2px; }
+.player-bar{
+  width:100%; height:3px;
+  background:var(--line);
+  border-radius:2px;
+  margin-top:22px;
+  overflow:hidden;
+}
+.player-bar-fill{
+  height:100%;
+  width:0%;
+  background:var(--gold);
+  transition:width .3s linear;
+}
+.player-controls{
+  margin-top:18px;
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+.player-controls button{
+  width:44px; height:44px;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--charcoal);
+  color:var(--warm-white);
+  font-size:1rem;
+}
+
+/* ============================================================
+   SCREEN 11 / 17 — SCRAPBOOK
+   ============================================================ */
+.scrapbook{
+  position:relative;
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px 16px;
+  padding-top:10px;
+}
+.polaroid{
+  background:var(--warm-white);
+  padding:12px 12px 26px;
+  border-radius:4px;
+  box-shadow:var(--shadow-soft);
+  transition:transform .4s var(--ease-soft);
+}
+.polaroid:nth-child(odd){ transform:rotate(-4deg); margin-top:18px; }
+.polaroid:nth-child(even){ transform:rotate(3deg); }
+.polaroid img{ border-radius:2px; aspect-ratio:1/1; object-fit:cover; }
+.polaroid .cap{
+  font-family:'Caveat', cursive;
+  font-size:1rem;
+  color:var(--soft-brown);
+  text-align:center;
+  margin-top:8px;
+}
+.tape{
+  position:absolute;
+  width:60px; height:22px;
+  background:rgba(233,215,209,.75);
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+}
+
+/* ============================================================
+   SCREEN 12 — LITTLE THINGS FLIP CARDS
+   ============================================================ */
+.flip-stack{
+  width:100%;
+  max-width:300px;
+  height:180px;
+  perspective:1200px;
+}
+.flip-card{
+  width:100%; height:100%;
+  position:relative;
+  cursor:pointer;
+}
+.flip-card-inner{
+  width:100%; height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .7s var(--ease-soft);
+}
+.flip-card.flipped .flip-card-inner{ transform:rotateY(180deg); }
+.flip-face{
+  position:absolute; inset:0;
+  backface-visibility:hidden;
+  border-radius:var(--radius-md);
+  display:flex; align-items:center; justify-content:center;
+  padding:24px;
+  text-align:center;
+  box-shadow:var(--shadow-soft);
+}
+.flip-front{
+  background:var(--charcoal);
+  color:var(--warm-white);
+}
+.flip-front h3{ color:var(--warm-white); }
+.flip-back{
+  background:var(--dusty-rose);
+  transform:rotateY(180deg);
+}
+.flip-back p{ color:var(--charcoal); font-family:'Cormorant Garamond', serif; font-style:italic; font-size:1.15rem; }
+.flip-nav{
+  margin-top:24px;
+  display:flex;
+  gap:16px;
+  align-items:center;
+}
+.flip-nav button{
+  width:44px; height:44px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+}
+.flip-counter{ font-size:.75rem; color:var(--muted); letter-spacing:.1em; }
+
+/* ============================================================
+   SCREEN 13 — VERTICAL VIDEO FEED (TikTok style)
+   ============================================================ */
+.reel-feed{
+  height:78vh;
+  width:100%;
+  max-width:340px;
+  overflow-y:auto;
+  scroll-snap-type:y mandatory;
+  border-radius:var(--radius-lg);
+  scrollbar-width:none;
+  box-shadow:var(--shadow-deep);
+}
+.reel-feed::-webkit-scrollbar{ display:none; }
+.reel-slide{
+  scroll-snap-align:start;
+  height:78vh;
+  position:relative;
+  background:var(--charcoal);
+}
+.reel-slide video{ width:100%; height:100%; object-fit:cover; }
+.reel-cap{
+  position:absolute; bottom:24px; left:18px; right:18px;
+  color:var(--warm-white);
+  font-family:'Caveat', cursive;
+  font-size:1.2rem;
+  text-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+
+/* ============================================================
+   SCREEN 14 — REASONS CARDS
+   ============================================================ */
+.reason-deck{
+  position:relative;
+  width:100%;
+  max-width:300px;
+  height:280px;
+}
+.reason-card{
+  position:absolute; inset:0;
+  background:var(--warm-white);
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow-soft);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+  text-align:center;
+  transition:transform .5s var(--ease-soft), opacity .5s;
+}
+.reason-card .eyebrow{ margin-bottom:14px; }
+.reason-card h3{ font-size:1.5rem; }
+.reason-nav{
+  margin-top:24px;
+  font-size:.75rem;
+  letter-spacing:.1em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+/* ============================================================
+   SCREEN 15 — STAR MAP
+   ============================================================ */
+#starmap{
+  background:var(--charcoal);
+  color:var(--warm-white);
+}
+#starmap .eyebrow{ color:var(--dusty-rose); }
+#starmap h2{ color:var(--warm-white); }
+.star-field{
+  position:relative;
+  width:100%;
+  height:52vh;
+  margin-top:20px;
+}
+.star{
+  position:absolute;
+  width:10px; height:10px;
+  border-radius:50%;
+  background:var(--warm-white);
+  box-shadow:0 0 8px 2px rgba(255,255,255,.6);
+  animation:twinkle 3s ease-in-out infinite;
+  cursor:pointer;
+}
+.star::after{
+  content:"";
+  position:absolute;
+  inset:-10px;
+}
+@keyframes twinkle{
+  0%, 100%{ opacity:.5; transform:scale(1); }
+  50%{ opacity:1; transform:scale(1.3); }
+}
+.star-msg{
+  position:fixed;
+  inset:0;
+  background:rgba(45,45,45,.92);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:1001;
+  padding:40px;
+  text-align:center;
+}
+.star-msg.active{ display:flex; }
+.star-msg p{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:1.7rem;
+  color:var(--warm-white);
+}
+
+/* ============================================================
+   SCREEN 16 — VOICE NOTE
+   ============================================================ */
+.voice-bubble{
+  width:100%;
+  background:var(--warm-white);
+  border-radius:var(--radius-md) var(--radius-md) var(--radius-md) 6px;
+  box-shadow:var(--shadow-soft);
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.voice-play{
+  width:44px; height:44px;
+  border-radius:50%;
+  background:var(--gold);
+  color:var(--warm-white);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  font-size:1rem;
+}
+.voice-wave{
+  flex:1;
+  display:flex;
+  align-items:center;
+  gap:3px;
+  height:26px;
+}
+.voice-wave span{
+  width:3px;
+  background:var(--dusty-rose);
+  border-radius:2px;
+  transition:background .3s;
+}
+.voice-wave.playing span{
+  background:var(--gold);
+  animation:wave 1s ease-in-out infinite;
+}
+@keyframes wave{
+  0%, 100%{ transform:scaleY(.4); }
+  50%{ transform:scaleY(1); }
+}
+.voice-time{
+  font-size:.72rem;
+  color:var(--muted);
+  flex-shrink:0;
+}
+.voice-label{
+  margin-top:16px;
+  font-size:.75rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--soft-brown);
+}
+
+/* ============================================================
+   FINAL SCREEN
+   ============================================================ */
+#final{
+  background:var(--charcoal);
+}
+.final-photo{
+  width:220px; height:220px;
+  border-radius:50%;
+  object-fit:cover;
+  box-shadow:0 0 0 8px rgba(255,255,255,.06), var(--shadow-deep);
+  margin-bottom:40px;
+}
+.final-line1, .final-line2{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  color:var(--warm-white);
+  font-size:clamp(1.6rem, 7vw, 2.2rem);
+  opacity:0;
+  transition:opacity 1.4s var(--ease-soft);
+}
+.final-line2{
+  margin-top:10px;
+  color:var(--gold);
+  transition-delay:1.2s;
+}
+#final.reveal .final-line1{ opacity:1; }
+#final.reveal .final-line2{ opacity:1; }
+
+/* ============================================================
+   FLOATING DUST PARTICLES
+   ============================================================ */
+.particle{
+  position:absolute;
+  border-radius:50%;
+  background:var(--gold-soft);
+  pointer-events:none;
+  animation:float linear infinite;
+}
+@keyframes float{
+  0%{ transform:translateY(0) translateX(0); opacity:0; }
+  10%{ opacity:.6; }
+  90%{ opacity:.4; }
+  100%{ transform:translateY(-90vh) translateX(20px); opacity:0; }
+}
+
+/* ============================================================
+   FADE-UP ON SCROLL
+   ============================================================ */
+.fade-up{
+  opacity:0;
+  transform:translateY(36px);
+  transition:opacity 1s var(--ease-soft), transform 1s var(--ease-soft);
+}
+.fade-up.show{
+  opacity:1;
+  transform:none;
+}
+
+/* ============================================================
+   MUSIC TOGGLE (persistent, fixed)
+   ============================================================ */
+.music-toggle{
+  position:fixed;
+  bottom:calc(22px + env(safe-area-inset-bottom));
+  right:calc(22px + env(safe-area-inset-right));
+  width:52px; height:52px;
+  border-radius:50%;
+  background:rgba(255,252,250,.85);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:var(--shadow-soft);
+  display:flex; align-items:center; justify-content:center;
+  z-index:997;
+  font-size:1rem;
+  color:var(--charcoal);
+  transition:transform .3s;
+}
+.music-toggle:active{ transform:scale(.92); }
+.music-toggle.muted{ opacity:.5; }
+
+/* ============================================================
+   SCROLL HINT
+   ============================================================ */
+.scroll-hint{
+  position:absolute;
+  bottom:26px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:.65rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--muted);
+  animation:hintBounce 2.2s ease-in-out infinite;
+}
+.scroll-hint.on-dark{ color:rgba(255,252,250,.7); }
+@keyframes hintBounce{
+  0%,100%{ transform:translate(-50%,0); opacity:.5; }
+  50%{ transform:translate(-50%,8px); opacity:1; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+
+/* ============================================================
+   TABLET / DESKTOP WIDEN (keeps phone-card centered)
+   ============================================================ */
+@media (min-width:640px){
+  .screen{ padding:64px 12%; }
+  .reason-deck, .flip-stack{ max-width:340px; }
+}

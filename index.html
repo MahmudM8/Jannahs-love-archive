@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>A love story</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- All person-specific content lives in config.js — load it first. -->
+<script src="config.js"></script>
+
+<!-- SCREEN 1 — LOADING -->
+<div id="loading">
+  <p class="loading-text">Loading memories<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span></p>
+</div>
+
+<button class="music-toggle muted" id="musicToggle" aria-label="Toggle music">♪</button>
+<audio id="bgMusic" loop preload="none"></audio>
+
+<div id="story">
+
+  <!-- SCREEN 2 — HERO -->
+  <section class="screen" id="hero">
+    <div class="hero-photo-wrap">
+      <img id="heroPhoto" src="" alt="">
+    </div>
+    <div class="hero-content fade-up">
+      <p class="eyebrow">for</p>
+      <h1 id="heroName"></h1>
+      <p class="made-with" id="heroMadeWith"></p>
+    </div>
+    <p class="scroll-hint on-dark">scroll</p>
+  </section>
+
+  <!-- SCREEN 3/4 — BABY TO GROWN MORPH -->
+  <section class="screen" id="morph-screen">
+    <div class="screen-inner">
+      <p class="handwritten fade-up" id="morphIntro" style="font-size:1.5rem;"></p>
+      <div class="morph-frame fade-up" id="morphFrame">
+        <img class="baby" id="morphBaby" src="" alt="">
+        <img class="grown" id="morphGrown" src="" alt="">
+      </div>
+      <div class="caption-block fade-up">
+        <p class="serif-italic" id="morphCaption" style="font-size:1.4rem;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 5 — ENVELOPE / LETTER -->
+  <section class="screen" id="envelope-screen">
+    <div class="screen-inner">
+      <div class="envelope fade-up" id="envelope">
+        <div class="envelope-body"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal" id="envelopeSeal"></div>
+      </div>
+      <p class="envelope-hint fade-up">tap to open</p>
+
+      <div class="letter-panel" id="letterPanel"></div>
+      <p class="letter-progress" id="letterProgress"></p>
+    </div>
+  </section>
+
+  <!-- SCREEN 6 — FEATURED VIDEO -->
+  <section class="screen" id="video-screen">
+    <div class="screen-inner">
+      <p class="eyebrow fade-up" style="margin-bottom:14px;">watch</p>
+      <div class="video-frame fade-up">
+        <video id="featuredVideo" muted loop playsinline></video>
+        <p class="video-caption" id="featuredVideoCaption"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 7 — QUOTE -->
+  <section class="screen" id="quote-screen">
+    <div class="screen-inner">
+      <img class="quote-photo fade-up" id="quotePhoto" src="" alt="">
+      <p class="quote-text fade-up" id="quoteText"></p>
+    </div>
+  </section>
+
+  <!-- SCREEN 8 — STORY SWIPE -->
+  <section class="screen" id="swipe-screen">
+    <div class="screen-inner">
+      <p class="eyebrow fade-up" style="margin-bottom:14px;">swipe through</p>
+      <div class="story-swipe fade-up" id="storySwipe"></div>
+      <div class="story-dots" id="storyDots"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 9 — YES / NO GAME -->
+  <section class="screen" id="game-screen">
+    <div class="screen-inner">
+      <h3 class="fade-up" id="gameQuestion"></h3>
+      <div class="game-box">
+        <button class="game-btn yes" id="yesBtn">Yes</button>
+        <button class="game-btn no" id="noBtn">No</button>
+      </div>
+      <p class="game-caption" id="gameCaption"></p>
+    </div>
+  </section>
+
+  <!-- SCREEN 10 — NOW PLAYING -->
+  <section class="screen" id="player-screen">
+    <div class="screen-inner">
+      <div class="player-card fade-up">
+        <p class="eyebrow">now playing</p>
+        <div class="player-art" id="playerArt">
+          <img id="playerArtImg" src="" alt="">
+        </div>
+        <div class="player-meta">
+          <p class="player-track" id="playerTrack"></p>
+          <p class="player-artist" id="playerArtist"></p>
+        </div>
+        <div class="player-bar"><div class="player-bar-fill" id="playerFill"></div></div>
+        <div class="player-controls">
+          <button id="playerBack">⏮</button>
+          <button id="playerToggle">▶</button>
+          <button id="playerFwd">⏭</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 11 — SCRAPBOOK (early) -->
+  <section class="screen" id="scrapbook-1">
+    <div class="screen-inner">
+      <p class="eyebrow fade-up" style="margin-bottom:16px;">a few favorites</p>
+      <div class="scrapbook fade-up" id="scrapbookOne"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 12 — LITTLE THINGS -->
+  <section class="screen" id="little-things-screen">
+    <div class="screen-inner">
+      <p class="eyebrow fade-up" style="margin-bottom:6px;">little things</p>
+      <h2 class="fade-up" style="margin-bottom:24px;">I notice</h2>
+      <div class="flip-stack fade-up">
+        <div class="flip-card" id="flipCard">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front"><h3 id="flipFront"></h3></div>
+            <div class="flip-face flip-back"><p id="flipBack"></p></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-nav">
+        <button id="flipPrev">←</button>
+        <span class="flip-counter" id="flipCounter"></span>
+        <button id="flipNext">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 13 — VERTICAL VIDEO FEED -->
+  <section class="screen" id="reel-screen">
+    <div class="screen-inner">
+      <p class="eyebrow fade-up" style="margin-bottom:14px;">the videos</p>
+      <div class="reel-feed fade-up" id="reelFeed"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 14 — REASONS -->
+  <section class="screen" id="reasons-screen">
+    <div class="screen-inner">
+      <p class="eyebrow fade-up" style="margin-bottom:20px;">reasons</p>
+      <div class="reason-deck fade-up" id="reasonDeck"></div>
+      <p class="reason-nav" id="reasonNav"></p>
+    </div>
+  </section>
+
+  <!-- SCREEN 15 — STAR MAP -->
+  <section class="screen" id="starmap">
+    <div class="screen-inner">
+      <p class="eyebrow">tap a star</p>
+      <h2>things I don't say enough</h2>
+      <div class="star-field" id="starField"></div>
+    </div>
+  </section>
+
+  <div class="star-msg" id="starMsg">
+    <p id="starMsgText"></p>
+  </div>
+
+  <!-- SCREEN 16 — VOICE NOTE -->
+  <section class="screen" id="voice-screen">
+    <div class="screen-inner">
+      <p class="eyebrow fade-up" style="margin-bottom:18px;">one more thing</p>
+      <div class="voice-bubble fade-up">
+        <button class="voice-play" id="voicePlay">▶</button>
+        <div class="voice-wave" id="voiceWave"></div>
+        <span class="voice-time" id="voiceTime"></span>
+      </div>
+      <p class="voice-label">voice note</p>
+      <audio id="voiceAudio" preload="none"></audio>
+    </div>
+  </section>
+
+  <!-- SCREEN 17 — FULL SCRAPBOOK -->
+  <section class="screen" id="scrapbook-2">
+    <div class="screen-inner">
+      <p class="eyebrow fade-up" style="margin-bottom:16px;">the whole scrapbook</p>
+      <div class="scrapbook fade-up" id="scrapbookTwo"></div>
+    </div>
+  </section>
+
+  <!-- FINAL SCREEN -->
+  <section class="screen" id="final">
+    <div class="screen-inner">
+      <img class="final-photo" id="finalPhoto" src="" alt="">
+      <p class="final-line1" id="finalLine1"></p>
+      <p class="final-line2" id="finalLine2"></p>
+    </div>
+  </section>
+
+</div><!-- /#story -->
+
+<script src="script.js"></script>
+</body>
+</html>
