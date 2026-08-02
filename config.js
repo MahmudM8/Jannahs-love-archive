@@ -77,6 +77,11 @@ window.LOVE_STORY_CONFIG = {
   },
 
   // ---- screen 10: now playing ----
+  // NOTE: this filename has spaces/parentheses/a comma. It will likely still work
+  // (browsers auto-encode it), but filenames like this can trip up some static
+  // hosts/CDNs. If the song still doesn't play after this fix, the safest bet is
+  // renaming the actual mp3 file to something simple like "song.mp3" and updating
+  // this path to match — see the note in NEW_ORDER.md.
   nowPlaying: {
     trackName: "Love.",
     artistName: "for Jannah",
@@ -104,7 +109,6 @@ window.LOVE_STORY_CONFIG = {
 
   // ---- screen 13: vertical video feed ----
   reels: [
-    
     { src: "assets/videos/7ad92179-d944-4db5-816a-03caf450d097.mp4", caption: "i replay this one a lot" }
   ],
 
@@ -140,8 +144,7 @@ window.LOVE_STORY_CONFIG = {
     { src: "assets/images/IMG_4807.PNG", caption: "Dr" },
     { src: "assets/images/IMG_4808.PNG", caption: "summer" },
     { src: "assets/images/IMG_4804.PNG", caption: "your little pony" },
-    { src: "assets/images/IMG_4795.PNG", caption: "way back" },
-    
+    { src: "assets/images/IMG_4795.PNG", caption: "way back" }
   ],
 
   // ---- final screen ----
