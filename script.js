@@ -258,29 +258,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* 7. NOW PLAYING PLAYER */
+  /* 7. NOW PLAYING PLAYER — actually plays cfg.nowPlaying.musicSrc via #bgMusic,
+        kept in sync with the floating ♪ music toggle (both control the same audio) */
   const playerToggle = document.getElementById('playerToggle');
   const playerArt = document.getElementById('playerArt');
   const playerFill = document.getElementById('playerFill');
-  let playerInterval = null;
-  let playerProgress = 0;
-  let isPlaying = false;
+  const musicToggleBtn = document.getElementById('musicToggle');
 
-  if (playerToggle) {
-    playerToggle.addEventListener('click', () => {
-      isPlaying = !isPlaying;
-      playerToggle.textContent = isPlaying ? '❚❚' : '▶';
-      playerArt.classList.toggle('playing', isPlaying);
-      if (isPlaying) {
-        playerInterval = setInterval(() => {
-          playerProgress = (playerProgress + 0.5) % 100;
-          playerFill.style.width = playerProgress + '%';
-        }, 180);
-      } else {
-        clearInterval(playerInterval);
-      }
-    });
+  function setMusicPlayingUI(playing) {
+    if (playerToggle) playerToggle.textContent = playing ? '❚❚' : '▶';
+    if (playerArt) playerArt.classList.toggle('playing', playing);
+    if (musicToggleBtn) musicToggleBtn.classList.toggle('muted', !playing);
   }
+
+  function toggleMusic() {
+    if (!bgMusic.src) {
+      // No song file set yet in config.js (nowPlaying.musicSrc) — nothing to play.
+      return;
+    }
+    if (bgMusic.paused) {
+      bgMusic.play().catch(() => {
+        // Autoplay/format issue — see the note printed to the console for details.
+        console.warn('Could not play the song at nowPlaying.musicSrc. Check the file path/format in config.js.');
+      });
+    } else {
+      bgMusic.pause();
+    }
+  }
+
+  if (playerToggle) playerToggle.addEventListener('click', toggleMusic);
+  if (musicToggleBtn) musicToggleBtn.addEventListener('click', toggleMusic);
+
+  bgMusic.addEventListener('play', () => setMusicPlayingUI(true));
+  bgMusic.addEventListener('pause', () => setMusicPlayingUI(false));
+  bgMusic.addEventListener('ended', () => setMusicPlayingUI(false));
+  bgMusic.addEventListener('timeupdate', () => {
+    if (playerFill && bgMusic.duration) {
+      playerFill.style.width = ((bgMusic.currentTime / bgMusic.duration) * 100) + '%';
+    }
+  });
 
   /* 8. LITTLE THINGS FLIP CARDS */
   const flipCard = document.getElementById('flipCard');
@@ -417,20 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
     finalObserver.observe(finalScreen);
   }
 
-  /* 14. BACKGROUND MUSIC TOGGLE */
-  const musicToggle = document.getElementById('musicToggle');
-  let musicOn = false;
-  if (musicToggle) {
-    musicToggle.addEventListener('click', () => {
-      musicOn = !musicOn;
-      musicToggle.classList.toggle('muted', !musicOn);
-      if (musicOn) {
-        bgMusic.play().catch(() => { /* file not added yet — see config.js nowPlaying.musicSrc */ });
-      } else {
-        bgMusic.pause();
-      }
-    });
-  }
+  /* 14. (background music is wired up in section 7, shared with the Now Playing card) */
 
   /* 15. FLOATING DUST PARTICLES ON HERO */
   const hero = document.getElementById('hero');
