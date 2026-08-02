@@ -80,16 +80,16 @@ window.LOVE_STORY_CONFIG = {
   nowPlaying: {
     trackName: "Love.",
     artistName: "for Jannah",
-    albumArt: "https://picsum.photos/seed/jannah-album/500/500",
-    musicSrc: "assets/audio/song.mp3"
+    albumArt: "assets/images/2d093626-4383-4f63-8bd6-7e6e5c954929.jpg",
+    musicSrc: "assets/audio/Kaash Paige - Love Songs (Lyrics)   i miss my cocoa butter kisses, hope you smile when you listen copy.mp3"
   },
 
   // ---- screen 11: scrapbook (early) ----
   scrapbook1: [
-    { src: "https://picsum.photos/seed/jannah-p1/400/400", caption: "✨ that day" },
-    { src: "https://picsum.photos/seed/jannah-p2/400/400", caption: "us :)" },
-    { src: "https://picsum.photos/seed/jannah-p3/400/400", caption: "forever" },
-    { src: "https://picsum.photos/seed/jannah-p4/400/400", caption: "my favorite" }
+    { src: "assets/images/IMG_4779.PNG", caption: "✨ that day" },
+    { src: "assets/images/IMG_4785.PNG", caption: "us :)" },
+    { src: "assets/images/IMG_4809.PNG", caption: "forever" },
+    { src: "assets/images/IMG_4803.PNG", caption: "my favorite" }
   ],
 
   // ---- screen 12: little things ----
@@ -104,9 +104,8 @@ window.LOVE_STORY_CONFIG = {
 
   // ---- screen 13: vertical video feed ----
   reels: [
-    { src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", caption: "this one gets me every time" },
-    { src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", caption: "your laugh at 0:07" },
-    { src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", caption: "i replay this one a lot" }
+    
+    { src: "assets/videos/7ad92179-d944-4db5-816a-03caf450d097.mp4", caption: "i replay this one a lot" }
   ],
 
   // ---- screen 14: reasons ----
@@ -138,17 +137,16 @@ window.LOVE_STORY_CONFIG = {
 
   // ---- screen 17: scrapbook (full) ----
   scrapbook2: [
-    { src: "https://picsum.photos/seed/jannah-q1/400/400", caption: "day one" },
-    { src: "https://picsum.photos/seed/jannah-q2/400/400", caption: "summer" },
-    { src: "https://picsum.photos/seed/jannah-q3/400/400", caption: "home" },
-    { src: "https://picsum.photos/seed/jannah-q4/400/400", caption: "us again" },
-    { src: "https://picsum.photos/seed/jannah-q5/400/400", caption: "that night" },
-    { src: "https://picsum.photos/seed/jannah-q6/400/400", caption: "always" }
+    { src: "assets/images/IMG_4807.PNG", caption: "Dr" },
+    { src: "assets/images/IMG_4808.PNG", caption: "summer" },
+    { src: "assets/images/IMG_4804.PNG", caption: "your little pony" },
+    { src: "assets/images/IMG_4795.PNG", caption: "way back" },
+    
   ],
 
   // ---- final screen ----
   final: {
-    photo: "https://picsum.photos/seed/jannah-final/500/500",
+    photo: "assets/images/IMG_4780.PNG",
     line1: "If I had to choose again,<br>I'd still choose you.",
     line2: "Every single time."
   }
